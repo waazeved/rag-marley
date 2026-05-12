@@ -9,10 +9,27 @@ repositories {
 }
 
 dependencies {
+    // Importando o BOM do Quarkus e do LangChain4j para não precisar gerenciar versões manualmente
     implementation enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}")
+    implementation enforcedPlatform("${quarkusPlatformGroupId}:quarkus-langchain4j-bom:${quarkusPlatformVersion}")
+
+    // Core Quarkus
     implementation 'io.quarkus:quarkus-arc'
     implementation 'io.quarkus:quarkus-rest'
-    testImplementation 'io.quarkus:quarkus-junit'
+
+    implementation 'io.quarkiverse.langchain4j:quarkus-langchain4j-ai-gemini:1.9.2'
+
+    // Vector Database (PostgreSQL com pgvector)
+    implementation 'io.quarkiverse.langchain4j:quarkus-langchain4j-pgvector'
+
+    // Se o IntelliJ ainda não achar o TextSegment, adicione o core explicitamente:
+    implementation 'dev.langchain4j:langchain4j'
+
+    implementation 'io.quarkus:quarkus-rest-jackson'
+    implementation 'io.quarkus:quarkus-smallrye-openapi'
+
+    // Testes
+    testImplementation 'io.quarkus:quarkus-junit5'
     testImplementation 'io.rest-assured:rest-assured'
 }
 
@@ -27,8 +44,4 @@ java {
 compileJava {
     options.encoding = 'UTF-8'
     options.compilerArgs << '-parameters'
-}
-
-compileTestJava {
-    options.encoding = 'UTF-8'
 }
